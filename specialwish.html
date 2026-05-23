@@ -1,0 +1,505 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Birthday Wishes</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Poppins, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  background: url("https://images.unsplash.com/photo-1541560052-77ec1bbc09f8?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+}
+
+/* HEARTS */
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -60px;
+  font-size: 22px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.hearts span:nth-child(3) { left: 40%; animation-delay: 4s; }
+.hearts span:nth-child(4) { left: 60%; animation-delay: 1s; }
+.hearts span:nth-child(5) { left: 75%; animation-delay: 3s; }
+.hearts span:nth-child(6) { left: 90%; animation-delay: 5s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+}
+
+/* CARD */
+.card {
+  width: min(92%, 430px);
+  background: rgba(255,255,255,0.93);
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+input {
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff2d55;
+}
+
+.page {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+.big {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff4d6d;
+}
+
+.line {
+  font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="hearts">
+  <span>❤️</span>
+  <span>💖</span>
+  <span>💘</span>
+  <span>💝</span>
+  <span>❤️</span>
+  <span>💖</span>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="card page active">
+  <h2>Login Page 💖</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="checkLogin()">Login</button>
+</div>
+
+<!-- BIRTHDAY PAGE -->
+<div id="birthday" class="card page">
+
+  <div class="big">
+    Happy Birthday Saranya...❤️😍
+  </div>
+
+  <div id="pickup" class="line">
+    You're My Endless Happiness 💖
+  </div>
+
+  <button onclick="nextLine()">Next ➜</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final" class="card page">
+
+  <div class="big" id="msg">
+    sorry to say ,
+  </div>
+
+  <div class="line" id="timer"></div>
+
+  <button id="finalBtn"
+          onclick="finalNext()"
+          style="display:none;">
+    Next ➜
+  </button>
+
+</div>
+
+<!-- MISS PAGE -->
+<div id="miss" class="card page">
+
+  <div class="big">
+    I Really Miss You 🥹🫂
+  </div>
+
+  <button onclick="openMemoryPage()">
+    Next ➜
+  </button>
+
+</div>
+
+<!-- MEMORY PAGE -->
+<div id="memory" class="card page">
+
+  <div class="big">
+    Memories 🥹🫂
+  </div>
+
+  <div id="memoryText"
+       class="line"
+       style="text-align:left;">
+  </div>
+
+  <button id="memoryBtn"
+          onclick="openSorryPage()"
+          style="display:none;">
+    Next ➜
+  </button>
+
+</div>
+
+<!-- SORRY PAGE -->
+<div id="sorry" class="card page">
+
+  <div class="big">
+    Sorry For Everything Ammu 💔
+  </div>
+
+  <div class="line" style="text-align:left;">
+
+    Edhallam onaku niyabgam irukanu therla ammu...🥺
+    <br><br>
+
+    But un niyabam varum podhula
+    edha madum eduthu pappan...!! 💭💖
+    <br><br>
+
+    Una kasta padathunum sollala...
+    just solra ammu..! 💔
+    <br><br>
+
+    Once Again ❤️
+    <br><br>
+
+    <b>
+      Wish You Many More Happy Returns Of The Day
+      Saranya (Ammu) 🎂✨
+    </b>
+
+    <br><br>
+
+    Enjoy your day 🥳💖
+    <br>
+
+    Life long happy ah iru ammu ✨
+    <br><br>
+
+    Really miss you dii... 🫂💔
+
+  </div>
+
+</div>
+
+<script>
+
+/* PICKUP LINES */
+
+let lines = [
+
+  "You're my best best friend 💖",
+
+  "Your smile is my happiness 😊",
+
+  "I like you more than words can say 💕",
+
+  "You are my very favorite person 🌸",
+
+  "Every moment with you is special ✨",
+
+  "You are my sweetest thought 💭",
+
+  "Edhaiyu Miss pannidama paru pls 🙏"
+
+];
+
+let index = 0;
+
+function checkLogin() {
+
+  let user =
+    document.getElementById("username").value;
+
+  let pass =
+    document.getElementById("password").value;
+
+  if(user === "saranya"
+     && pass === "saran0724") {
+
+    document.getElementById("login")
+      .classList.remove("active");
+
+    document.getElementById("birthday")
+      .classList.add("active");
+
+  }
+
+  else {
+
+    alert("Wrong credentials!");
+
+  }
+
+}
+
+function nextLine() {
+
+  index++;
+
+  if(index < lines.length) {
+
+    document.getElementById("pickup")
+      .innerText = lines[index];
+
+  }
+
+  else {
+
+    document.getElementById("birthday")
+      .classList.remove("active");
+
+    document.getElementById("final")
+      .classList.add("active");
+
+    startCountdown();
+
+  }
+
+}
+
+/* COUNTDOWN */
+
+function startCountdown() {
+
+  let timeLeft = 5;
+
+  let timerBox =
+    document.getElementById("timer");
+
+  let msg =
+    document.getElementById("msg");
+
+  let btn =
+    document.getElementById("finalBtn");
+
+  let interval = setInterval(() => {
+
+    timerBox.innerText =
+      "Message in " + timeLeft + " seconds...";
+
+    timeLeft--;
+
+    if(timeLeft < 0) {
+
+      clearInterval(interval);
+
+      timerBox.innerText = "";
+
+      msg.innerText =
+        "I Love You So Much Ammu...😘";
+
+      btn.style.display = "inline-block";
+
+    }
+
+  }, 1000);
+
+}
+
+/* GO TO MISS PAGE */
+
+function finalNext() {
+
+  document.getElementById("final")
+    .classList.remove("active");
+
+  document.getElementById("miss")
+    .classList.add("active");
+
+}
+
+/* MEMORY LINES */
+
+let memoryLines = [
+  " Na Unna Romba Miss Panra Da 😔💔",
+
+  "En life la unexpected ah kedaicha best person nee thaan 🫂✨",
+
+  "Namma rendu perum serndhu fight pannadhu 💥",
+
+  "Prayer ku poradhu 🙏",
+
+  "Sight adikuradhu 👀📚",
+
+  "Snacks saapdradhu 🍿",
+
+  "School vittu veetukku onna pesikittey poradhu 🏫🚶‍♂️🚶‍♀️",
+
+  "Lunch ku seekiram saaptu onna pakka varadhu 🍱💛",
+
+  "Ellarum namma mela kindel pannalum adha ignore pannitu possessive ah irundhu fight pannadhu 😅💥",
+
+  "School la round adichitu nee enna pakka varadhu naa unna pakradhu nu irundha moments 😌💫",
+
+  "Exam time la stress layum namma share pannadhu 📖😔",
+
+  "Tuition la secret ah sight adichadhu 👀📖",
+
+  "Naan azhutha moments 😢",
+
+  "Feb 28 na namma pirinjadhu 💔",
+
+  "Nee vera ooru pora time la naan unna pathutu ninnadhu 😞",
+
+  "Nee 'naan unna romba miss panuva di' nu sonnadhu 💬💘",
+
+  "Last exam mudinju naama pesina antha last moments 🥺",
+
+  "Nee pogum varaikum unna pathute irundhadhu 👋💔",
+
+  "School life evlo seekiram mudinjiduchu nu nenachi azhuthadhu 😭🏫",
+
+  "All those memories romba special da 💖✨",
+
+  "Inime yaaru meet pannalum school la irundha maari varuma nu therila 😔",
+
+  "Miss you da praba 💔🫂",
+
+  "Lub u praba 💕"
+
+];
+
+let memoryIndex = 0;
+
+/* OPEN MEMORY PAGE */
+
+function openMemoryPage() {
+
+  document.getElementById("miss")
+    .classList.remove("active");
+
+  document.getElementById("memory")
+    .classList.add("active");
+
+  showMemoryLines();
+
+}
+
+/* SHOW ONE BY ONE */
+
+function showMemoryLines() {
+
+  let box =
+    document.getElementById("memoryText");
+
+  let btn =
+    document.getElementById("memoryBtn");
+
+  let interval = setInterval(() => {
+
+    if(memoryIndex < memoryLines.length) {
+
+      box.innerHTML +=
+        memoryLines[memoryIndex] +
+        "<br><br>";
+
+      memoryIndex++;
+
+      box.scrollTop = box.scrollHeight;
+
+    }
+
+    else {
+
+      clearInterval(interval);
+
+      btn.style.display = "inline-block";
+
+    }
+
+  }, 2200);
+
+}
+
+/* OPEN SORRY PAGE */
+
+function openSorryPage() {
+
+  document.getElementById("memory")
+    .classList.remove("active");
+
+  document.getElementById("sorry")
+    .classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
+```
